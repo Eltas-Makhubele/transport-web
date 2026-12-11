@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, clearToken, getToken, setToken } from './api';
 import ParentHome from './ParentHome';
+import AdminHome from './AdminHome';
 
 const STATUS_LABELS = {
     WAITING: 'Waiting',
@@ -264,17 +265,12 @@ export default function App() {
     }
 
     return (
-        <div className="app">
+        <div className={user && user.role === 'ADMIN' ? 'app wide' : 'app'}>
             {checking && <p>Loading...</p>}
             {!checking && !user && <Login onLoggedIn={setUser} />}
             {!checking && user && user.role === 'DRIVER' && <DriverHome user={user} onLogout={logout} />}
             {!checking && user && user.role === 'PARENT' && <ParentHome user={user} onLogout={logout} />}
-            {!checking && user && user.role === 'ADMIN' && (
-                <div className="card">
-                    <p>The admin screen is coming. Use the API for now.</p>
-                    <button onClick={logout}>Sign out</button>
-                </div>
-            )}
+            {!checking && user && user.role === 'ADMIN' && <AdminHome user={user} onLogout={logout} />}
         </div>
     );
 }
